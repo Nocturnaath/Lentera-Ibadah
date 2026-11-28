@@ -1,0 +1,17 @@
+{
+  "scanned": "2026-11-29",
+  "findings": {
+    "fonts": "Empty workspace; no project font stack",
+    "palette": "Empty workspace; supplied reference screens set a warm ivory and clay direction",
+    "motion": "No motion library; CSS transitions only",
+    "spacing": "No existing scale; Hallmark tokens scaffolded",
+    "framework": "Standalone HTML, CSS, and JavaScript"
+  },
+  "preserve": [
+    "Supplied screen hierarchy and warm palette"
+  ],
+  "introduce": [
+    "Responsive screen layouts",
+    "Local demo account and application flows"
+  ]
+}

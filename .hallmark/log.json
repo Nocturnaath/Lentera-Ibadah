@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "app screen",
+  "scope": "app",
+  "theme": "formwork",
+  "axes": "mid/display-condensed/warm",
+  "hero": "warm public service intro",
+  "nav": "quiet top bar; standalone auth",
+  "footer": "institutional",
+  "imagery": "none",
+  "photos": [],
+  "entry": "standalone HTML/CSS/JS app",
+  "fingerprint": "lentera-warm-public-service-screens",
+  "sections": [
+   "Homepage",
+   "Register",
+   "Login",
+   "Dashboard",
+   "Profile",
+   "Application",
+   "Status",
+   "Notifications"
+  ],
+  "signature": "application status timeline",
+  "waived": [],
+  "prompt": "Build front-end screens matching supplied Lentera Ibadah references; local demo workflows only",
+  "date": "2026-11-28",
+  "mode": "build"
+ }
+]

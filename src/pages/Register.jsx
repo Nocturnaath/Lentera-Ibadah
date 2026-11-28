@@ -1,0 +1,19 @@
+import { useState } from "react";
+import { Brand, PasswordField } from "../shared.jsx";
+import { registerAccount } from "../storage.js";
+
+const initial = { name: "", nik: "", phone: "", birthPlace: "", birthDate: "", religion: "", address: "", email: "", password: "", confirmPassword: "" };
+export default function Register({ onRegister }) {
+  const [data, setData] = useState(initial); const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
+  const update = (event) => setData({ ...data, [event.target.name]: event.target.value });
+  const submit = async (event) => { event.preventDefault(); setError(""); if (!/^\d{16}$/.test(data.nik)) return setError("NIK harus terdiri dari 16 angka."); if (data.password !== data.confirmPassword) return setError("Konfirmasi kata sandi belum sama."); setBusy(true); try { onRegister(await registerAccount(data)); } catch { setError("Akun belum dapat dibuat. Coba lagi."); } finally { setBusy(false); } };
+  return <form className="auth-card register-card" onSubmit={submit}><Brand/><h1>Buat akun baru</h1><p>Isi data sesuai KTP.</p><div className="notice">Tanda bintang menandakan kolom wajib diisi.</div><h2>Informasi pribadi</h2><div className="form-grid">
+    <div className="field field-full"><label htmlFor="fullName">Nama lengkap *</label><input id="fullName" name="name" value={data.name} onChange={update} autoComplete="name" minLength="3" required/></div>
+    <div className="field"><label htmlFor="nik">NIK *</label><input id="nik" name="nik" value={data.nik} onChange={update} inputMode="numeric" pattern="[0-9]{16}" maxLength="16" required/><small className="field-help">Masukkan 16 digit sesuai KTP.</small></div>
+    <div className="field"><label htmlFor="phone">Nomor HP *</label><input id="phone" name="phone" type="tel" value={data.phone} onChange={update} autoComplete="tel" required/></div>
+    <div className="field"><label htmlFor="birthPlace">Tempat lahir *</label><input id="birthPlace" name="birthPlace" value={data.birthPlace} onChange={update} required/></div>
+    <div className="field"><label htmlFor="birthDate">Tanggal lahir *</label><input id="birthDate" name="birthDate" type="date" max={new Date().toISOString().slice(0,10)} value={data.birthDate} onChange={update} required/></div>
+    <div className="field"><label htmlFor="religion">Agama *</label><select id="religion" name="religion" value={data.religion} onChange={update} required><option value="">Pilih agama</option>{["Islam","Kristen","Katolik","Hindu","Buddha","Konghucu"].map((item) => <option key={item}>{item}</option>)}</select></div>
+    <div className="field field-full"><label htmlFor="address">Alamat sesuai KTP *</label><textarea id="address" name="address" value={data.address} onChange={update} required/><small className="field-help">Cantumkan RT/RW, kelurahan, dan kecamatan.</small></div></div>
+    <h2>Informasi akun</h2><div className="form-grid"><div className="field field-full"><label htmlFor="registerEmail">Email *</label><input id="registerEmail" name="email" type="email" value={data.email} onChange={update} autoComplete="email" required/></div><PasswordField id="registerPassword" label="Kata sandi" name="new-password" value={data.password} onChange={(e) => setData({...data,password:e.target.value})}/><PasswordField id="confirmPassword" label="Konfirmasi kata sandi" name="confirm" value={data.confirmPassword} onChange={(e) => setData({...data,confirmPassword:e.target.value})}/></div><small className="field-help">Kata sandi minimal 8 karakter.</small><p className="inline-error" role="alert">{error}</p><div className="form-actions"><button className="button" type="submit" disabled={busy}>{busy ? "Membuat akun…" : "Daftar"}</button></div><p className="form-foot">Sudah punya akun? <a href="#login">Masuk</a></p></form>;
+}
